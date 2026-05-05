@@ -1,0 +1,27 @@
+{
+  "name": "Corte Espiritual El Recinto",
+  "short_name": "El Recinto",
+  "description": "Centro espiritual del Hermano Antonio - Guía espiritual, sanación y crecimiento personal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05120d",
+  "theme_color": "#144d39",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./imagenes/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./imagenes/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "health"],
+  "lang": "es",
+  "dir": "ltr"
+}

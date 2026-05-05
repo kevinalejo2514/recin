@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sábado Santo | Corte Espiritual El Recinto</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="20julio.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">Corte Espiritual El Reciento</div>
+
+        <!-- Checkbox oculto que controla el menú -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+        <!-- Botón hamburguesa -->
+        <label for="nav-toggle" class="nav-hamburger" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="nav-menu">
+            <a href="index.html">INICIO</a>
+            <a href="miercolesSanto.html">Miercoles Santo</a>
+            <a href="20julio.html">20 de Julio</a>
+            <a href="30diciembre.html">30 de Diciembre</a>
+            <a href="rio.html">Limpieza en Rio</a>
+        </nav>
+    </header>
+
+    <section class="sabado-santo">
+
+        <h2>Eventos 20 de Julio</h2>
+
+        <div class="eventos-container">
+
+            <div class="evento">
+                <img src="fotosMIERCOLES/4.png">
+                <h3>seccion especial</h3>
+                <p>Procesión tradicional que recorre las calles del centro acompañada por fieles.</p>
+                <button onclick="abrirGaleria(0)">Ver álbum</button>
+            </div>
+
+
+
+
+        </div>
+
+    </section>
+
+
+    <!-- GALERIA -->
+
+    <div id="modalGaleria" class="modal">
+
+        <span class="cerrar" onclick="cerrarGaleria()">×</span>
+
+        <button class="anterior" onclick="cambiarImagen(-1)">❮</button>
+
+        <img id="imagenGaleria">
+
+        <button class="siguiente" onclick="cambiarImagen(1)">❯</button>
+
+    </div>
+
+
+    <script>
+
+        const galerias = [
+
+            [
+            "20 de juliof/3.png",
+            "20 de juliof/4.png",
+            "20 de juliof/5.png",
+            "20 de juliof/8.png",
+            ],
+        ];
+
+        let eventoActual = 0;
+        let imagenActual = 0;
+
+        function abrirGaleria(evento) {
+
+            eventoActual = evento;
+            imagenActual = 0;
+
+            document.getElementById("modalGaleria").style.display = "flex";
+
+            mostrarImagen();
+
+        }
+
+        function cerrarGaleria() {
+
+            document.getElementById("modalGaleria").style.display = "none";
+
+        }
+
+        function mostrarImagen() {
+
+            document.getElementById("imagenGaleria").src =
+                galerias[eventoActual][imagenActual];
+
+        }
+
+        function cambiarImagen(direccion) {
+
+            imagenActual += direccion;
+
+            if (imagenActual < 0)
+                imagenActual = galerias[eventoActual].length - 1;
+
+            if (imagenActual >= galerias[eventoActual].length)
+                imagenActual = 0;
+
+            mostrarImagen();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

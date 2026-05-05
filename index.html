@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Corte Espiritual El Recinto - Centro espiritual del Hermano Antonio. Guía espiritual, sanación y crecimiento personal.">
+    <!-- SECURITY HEADERS -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: blob: https://via.placeholder.com https://*.googleapis.com https://*.googleusercontent.com;
+        frame-src https://maps.google.com https://*.google.com;
+        connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com;
+        form-action 'none';
+        base-uri 'self';
+        object-src 'none';
+    ">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#144d39">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="El Recinto">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="./imagenes/logo.jpg">
+    <link rel="icon" href="./imagenes/logo.jpg" type="image/jpeg">
+    <link rel="shortcut icon" href="./imagenes/logo.jpg" type="image/jpeg">
+    <title>Corte Espiritual El Recinto</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="preloader">
+        <img src="./imagenes/logo.jpg" alt="Logo" class="preloader-logo">
+        <div class="preloader-spinner"></div>
+        <div class="preloader-text">CARGANDO</div>
+    </div>
+
+    <!-- PARTICLES -->
+    <div class="particles-container"></div>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-progress"></div>
+
+    <!-- ADMIN BAR -->
+    <div id="admin-bar" class="admin-bar">
+        <div class="admin-bar-left">
+            <div class="admin-indicator"></div>
+            <span>Panel Administrador</span>
+        </div>
+        <div class="admin-bar-actions">
+            <button id="admin-edit-btn" class="admin-btn admin-btn-edit">✏️ Editar</button>
+            <button id="admin-save-btn" class="admin-btn admin-btn-save">💾 Guardar</button>
+            <button id="admin-cancel-btn" class="admin-btn admin-btn-cancel">✖ Cancelar</button>
+            <button id="admin-restore-btn" class="admin-btn admin-btn-restore">🔄 Restaurar Original</button>
+            <button id="admin-live-btn" class="admin-btn admin-btn-live">📡 URL En Vivo</button>
+            <button id="admin-logout-btn" class="admin-btn admin-btn-logout">🚪 Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-overlay" class="admin-login-overlay">
+        <div class="admin-login-box" style="position:relative;">
+            <button id="login-close" class="login-close">&times;</button>
+            <div class="login-icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+            </div>
+            <h2>Acceso Admin</h2>
+            <p class="login-subtitle">Ingresa tus credenciales de administrador</p>
+            <input type="text" id="admin-user" class="login-field" placeholder="Usuario" autocomplete="username">
+            <input type="password" id="admin-pass" class="login-field" placeholder="Contraseña"
+                autocomplete="current-password">
+            <button id="login-submit" class="login-btn">Iniciar Sesión</button>
+            <p id="login-error" class="login-error"></p>
+        </div>
+    </div>
+
+    <!-- LIVE URL MODAL -->
+    <div id="live-url-overlay" class="live-url-modal-overlay">
+        <div class="live-url-modal">
+            <h3>Configurar URL En Vivo</h3>
+            <p>Pega aquí el enlace de YouTube, Facebook o la plataforma donde harás el en vivo.</p>
+            <input type="url" id="live-url-input" class="live-url-input" placeholder="https://www.youtube.com/watch?v=...">
+            <div class="live-url-actions">
+                <button id="btn-save-live-url" class="btn-live-save">Guardar URL</button>
+                <button id="btn-cancel-live-url" class="btn-live-cancel-modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">Corte Espiritual El Reciento</div>
+
+        <!-- Checkbox oculto que controla el menú -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+        <!-- Botón hamburguesa -->
+        <label for="nav-toggle" class="nav-hamburger" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="nav-menu">
+            <a href="#conocenos">Conócenos</a>
+            <a href="#equipo">Equipo</a>
+            <a href="#altar">Altar</a>
+            <a href="#horarios">Horarios</a>
+            <a href="#eventos-pro">Eventos</a>
+            <a href="#galeria-carrusel">Galería</a>
+            <a href="#contacto">Contacto</a>
+            <a id="live-btn" class="nav-live-btn" target="_blank" rel="noopener noreferrer" style="display: none; cursor: pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                EN VIVO
+                <span class="live-dot"></span>
+            </a>
+        </nav>
+    </header>
+
+    <section class="reveal">
+        <h2 data-editable="titulo-proximos">Próximos Eventos</h2>
+        <div class="hero-carousel stagger-children">
+            <div class="event-card">
+                <h3 data-editable="evento1-titulo">pascua judia:miercoles santo</h3>
+                <div style="font-size: 2rem;" data-editable="evento1-fecha">1 ABRIL</div>
+            </div>
+            <div class="event-card">
+                <h3 data-editable="evento2-titulo">1 DE NOVIEMBRE</h3>
+                <div style="font-size: 2rem;" data-editable="evento2-fecha">15 ABRIL</div>
+            </div>
+            <div class="event-card">
+                <h3 data-editable="evento3-titulo">30 DE DICIEMBRE</h3>
+                <div style="font-size: 2rem;" data-editable="evento3-fecha">1 ABRIL</div>
+            </div>
+        </div>
+        <!-- Counters -->
+        <div class="counters-row reveal">
+            <div class="counter-item">
+                <span class="counter-number" data-target="34" data-suffix="+">0</span>
+                <span class="counter-label">Años de experiencia</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" data-target="3" data-suffix="">0</span>
+                <span class="counter-label">Libros escritos</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" data-target="4" data-suffix="">0</span>
+                <span class="counter-label">Eventos anuales</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="conocenos" class="split-layout reveal">
+        <div class="reveal-left">
+            <h2 style="text-align: left;" data-editable="conocenos-titulo">Conócenos</h2>
+            <p data-editable="conocenos-texto">Esta página no es una página más, sino la estructura para una guía
+                espiritual para tu existencia. En ella
+                encontrarás el nombre del RECINTO , con el cual conocerás este centro espiritual en el que yo, EL
+                HERMANO ANTONIO, estoy dispuesto a escucharte y ayudarte con todos los conocimientos que mi experiencia
+                y guía espiritual me conceden.</p>
+        </div>
+        <img src="./imagenes/logo.jpg" class="full-width-img reveal-right" alt="Esencia"
+            data-editable-img="conocenos-img">
+    </section>
+
+    <div class="contexto-extra reveal">
+        <h3 data-editable="contexto-titulo">Nuestro Contexto Vital</h3>
+        <p data-editable="contexto-p1">El Recinto nace como respuesta a la necesidad de un espacio seguro donde las
+            personas puedan encontrar
+            orientación espiritual, acompañamiento emocional y equilibrio interior. A lo largo de los años, este
+            espaciose se ha consolidado como un punto de encuentro para quienes buscan comprensión, sanación y
+            crecimiento personal y espiritual.</p>
+        <p data-editable="contexto-p2">Cada consulta, ceremonia y encuentro se realiza desde el respeto profundo por la
+            experiencia humana,
+            manteniendo la confidencialidad y la ética como pilares fundamentales del Recinto.</p>
+        <p data-editable="contexto-p3">El ejercicio espiritual que aquí se desarrolla no reemplaza la medicina ni la
+            psicología, sino que actúa como
+            un complemento orientado al bienestar integral del ser.</p>
+    </div>
+
+    <section id="sobre-el-doctor" class="sobre-doctor-section reveal">
+        <h2 data-editable="doctor-titulo">Sobre el Hermano Antonio</h2>
+        <div class="doctor-descripcion" data-editable="doctor-desc">
+            <p>En esta misión ya se han cumplido más de tres décadas de trabajo, esfuerzo y dedicación a la humanidad,
+                con un desarrollo positivo que, hasta ahora, no ha requerido ningún tipo de publicidad, sino que ha
+                crecido gracias al voz a voz y a la experiencia de cada paciente que ha asistido al Recinto. Este lugar
+                puedes considerarlo como el más seguro para encontrar ayuda en los aspectos mental, físico y espiritual.
+            </p>
+            <p>De mí puedo decirte que me llamo Fabio Antonio Ceballos Ortiz. A los 20 años de misión fui consagrado
+                como el Hermano Antonio, nombre que tomé del Hermano Antonio de Padua. Mi edad actual no es de carácter
+                público, pero sí mi experiencia, que suma 34 años hasta el 2025.</p>
+            <p>En cuanto al Recinto, hace 14 años escribí mi primer libro titulado Manual Espiritualista del Hermano
+                Fabio Antonio, el cual contiene todo lo relacionado con la magia y mis conocimientos en el mundo
+                espiritual. Mi segundo libro, Concilio Espiritualista para la Humanidad, expone el mensaje de lo que
+                Dios quiere entre los hermanos de luz y la humanidad. Actualmente contamos con un tercer libro, aún
+                oculto, que no podrá leerse hasta el año 2032.
+
+            </p>
+        </div>
+        <div class="doctor-galeria stagger-children">
+            <img src="./imagenes/imagen recinto 3.jpg" alt="Doctor Imagen 1" data-editable-img="doctor-img1">
+            <img src="./imagenes/imagen recinto5.jpeg" alt="Doctor Imagen 2" data-editable-img="doctor-img2">
+            <img src="./imagenes/imagen recinto4.jpg" alt="Doctor Imagen 3" data-editable-img="doctor-img3">
+        </div>
+    </section>
+
+    <section id="libros-escritos" class="libros-section reveal">
+        <h2 data-editable="libros-titulo">Libros Escritos</h2>
+        <div class="libros-descripcion" data-editable="libros-desc">
+            <p>He adquirido una gran afición por la escritura y la literatura. En mis momentos de ocio escribí Leyendas
+                de los Arrieros, y actualmente me encuentro trabajando en la segunda parte de este libro. En sus páginas
+                encontrarás relatos como La Bruja, El Pollito Maligno, El Duende, La Llorona, La Patasola, y en la
+                siguiente edición se sumarán nuevas historias como La Madremonte, El Cura sin Cabeza, entre muchas más
+                que están por venir.</p>
+            <p><strong>Mi mayor deseo es seguir ayudándote en todo lo que necesites, en todo momento y en todo lugar,
+                    para que siempre puedas contar con el Hermano Antonio.</strong></p>
+        </div>
+        <div class="libros-galeria stagger-children">
+            <img src="./imagenes/libro1.png" alt="Libro 1" data-editable-img="libro-img1">
+            <img src="./imagenes/libro2.png" alt="Libro 2" data-editable-img="libro-img2">
+            <img src="./imagenes/libro3.png" alt="Libro 3" data-editable-img="libro-img3">
+            <img src="./imagenes/libro2032.png" alt="Libro 4" data-editable-img="libro-img4">
+        </div>
+    </section>
+
+    <section id="equipo" class="reveal">
+        <h2 data-editable="equipo-titulo">Nuestro Equipo de Trabajo</h2>
+        <p data-editable="equipo-desc">Para lograr este propósito, el Recinto Espiritual cuenta con un valioso material
+            humano al que llamamos
+            Materias Protectoras. Ellos son las personas encargadas de protegerte de cualquier circunstancia negativa y,
+            al mismo tiempo, de colaborar para que te sientas como en casa, dentro de la gran familia y hermandad que
+            somos.</p>
+
+        <div style="text-align: center; margin-top: 40px; padding: 0 20px;">
+            <img src="./imagenes/equipo.png" alt="Corte Espiritual El Recinto" data-editable-img="equipo-imagen-grande" style="width: 100%; max-width: 1000px; height: auto; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); border: 2px solid var(--text-gold);">
+        </div>
+    </section>
+
+    <section id="altar" class="split-layout reveal">
+        <img src="./imagenes/altar.png" class="full-width-img reveal-left" alt="Altar" data-editable-img="altar-img">
+        <div class="reveal-right">
+            <h2 style="text-align: left;" data-editable="altar-titulo">Altar</h2>
+            <p data-editable="altar-desc">A continuación, podrás ver el orden y el sentido del altar que tendrás en
+                casa. Este altar significa,
+                básicamente, <strong>un portal abierto para que los hermanos de luz estén contigo.</strong></p>
+            <p>Aclaro que no significa que, si no tienes un altar, no contarás con la presencia de los hermanos o de
+                Papito Dios. El altar es un portal simbólico que tendrás en tu hogar.</p>
+            <p>Para ello es necesario: <strong>Un pañuelo en forma de triángulo, tres cristales ubicados en los lados
+                    del triángulo, una copa con vino blanco, una copa con alcohol, una cruz y una vela en el centro del
+                    pañuelo.</strong></p>
+        </div>
+    </section>
+
+    <section id="preparacion" class="reveal">
+        <h2 data-editable="prep-titulo">Preparación</h2>
+        <p data-editable="prep-p1">El paciente debe tomar todos los días, o durante el tiempo que se le recomiende, las bebidas indicadas. La
+            cantidad que debe consumir en ayunas es de medio pocillito tintero, es decir, un máximo de tres tragos.
+            Antes de acostarse, también debe tomar hasta tres tragos de la bebida que se le haya indicado para la noche.
+            Estas bebidas pueden prepararse en infusión o hervidas, según le parezca mejor al paciente.</p>
+        <p data-editable="prep-p2"><strong>El paciente debe vestirse de blanco, </strong>lo cual significa que debe disponerse a la oración.
+            Asimismo, debe vestir la cama de blanco, lo que simboliza la abstinencia sexual durante esa noche. En la
+            práctica, esto implica usar ropa clara y colocar una sábana blanca sobre la cobija.
+        </p>
+        <p data-editable="prep-p3"><strong>lo cual significa que debe disponerse a la oración. Asi mismo, debe vestir la cama de blanco, lo que
+                simboliza la abstinencia sexual durante esa noche. En la práctica, esto implica usar ropa clara y
+                colocar una sábana blanca sobre la cobija.
+            </strong></p>
+    </section>
+
+    <section id="horarios" class="horarios-section reveal">
+        <h2 data-editable="horarios-titulo">Horarios y Servicios</h2>
+        <div class="horarios-cards-container stagger-children">
+            <!-- Tarjeta Salud -->
+            <div class="horario-card">
+                <div class="h-icon" style="color: var(--accent-green);">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM10 13h2v-2h2V9h-2V7h-2v2H8v2h2v2z" />
+                    </svg>
+                </div>
+                <h3 data-editable="horario1-titulo">Salud</h3>
+                <div class="h-subtitle" data-editable="horario1-sub">&nbsp;</div>
+                <div class="h-rows" data-editable="horario1-filas">
+                    <p>Lunes</p>
+                    <p>Miércoles <strong>solo este dia a la 1:00pm</strong></p>
+                    <p>Sábado</p>
+                    <p><strong>9:00 a.m.</strong></p>
+                </div>
+                <div class="h-footer" style="color: var(--accent-green);" data-editable="horario1-footer">Enfoque en sanación física</div>
+            </div>
+
+            <!-- Tarjeta Suerte -->
+            <div class="horario-card">
+                <div class="h-icon" style="color: var(--text-gold);">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                </div>
+                <h3 data-editable="horario2-titulo">Suerte</h3>
+                <div class="h-subtitle" style="color: var(--text-gold);" data-editable="horario2-sub">Hno. Felipe</div>
+                <div class="h-rows" data-editable="horario2-filas">
+                    <p>Martes <strong>solo este dia a las 9:00am</strong></p>
+                    <p>Viernes</p>
+                    <p><strong>1:00 p.m.</strong></p>
+                </div>
+                <div class="h-footer" style="color: var(--text-gold);" data-editable="horario2-footer">Apertura de caminos</div>
+            </div>
+
+            <!-- Tarjeta Consejería -->
+            <div class="horario-card">
+                <div class="h-icon" style="color: var(--text-gold);">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 1.5 8.5 1.5zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+                    </svg>
+                </div>
+                <h3 data-editable="horario3-titulo">Consejería</h3>
+                <div class="h-subtitle" style="color: var(--text-gold);" data-editable="horario3-sub">Hna. Mercedes Agudelo</div>
+                <div class="h-rows" data-editable="horario3-filas">
+                    <p>Jueves</p>
+                    <p><strong>9:00 a.m.</strong></p>
+                </div>
+                <div class="h-footer" style="color: var(--accent-green);" data-editable="horario3-footer">Atención física y psicológica</div>
+            </div>
+
+            <!-- Tarjeta Citas por llamada -->
+            <div class="horario-card">
+                <div class="h-icon" style="color: var(--text-gold);">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                    </svg>
+                </div>
+                <h3 data-editable="horario4-titulo">Citas por llamada</h3>
+                <div class="h-subtitle" style="color: var(--text-gold);" data-editable="horario4-sub">Atención telefónica</div>
+                <div class="h-rows" data-editable="horario4-filas">
+                    <p>miércoles y Viernes</p>
+                    <p><strong>miércoles 1:00 pm.</strong></p>
+                    <p><strong>viernes 1:00 pm.</strong></p>
+                    <p>Estos pacientes deben agendar su cita de <strong>1:30 p.m. a 2:00 p.m.</strong> para agendar la
+                        cita con el hermano que le llamará entre <strong>4:00pm a 6:00pm</strong></p>
+                    <p>Para que la consulta sea aprobada, es necesario enviar previamente la colaboración, que en el año
+                        2026 corresponde a <strong>$30.000</strong>.</p>
+                </div>
+                <div class="h-footer" style="color: var(--accent-green);" data-editable="horario4-footer">Agenda tu consulta desde cualquier lugar</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eventos-pro" class="reveal">
+        <h2 data-editable="eventos-titulo-2">Nuestros eventos</h2>
+        <div class="eventos-lista">
+            <div class="evento-detalle-card">
+                <img src="./fotos miercoles santo/3.png" alt="E1" data-editable-img="ev1-img">
+                <div class="evento-info">
+                    <h3 data-editable="ev1-tit">miercoles santo</h3>
+                    <div data-editable="ev1-desc">
+                        <p>En el que se da a conocer un monumento fabricado en tamaño natural y la pascua judía con Sección
+                            Especial, este día todos los pacientes traen un compartir que es comida y todos comemos ese día.
+                            Se celebra el monumento que se le realizó a papito Dios y la pascua judía.</p>
+                        <ul>
+                            <li>seccion especial</li>
+                            <li>pascua judia</li>
+                            <li>monumento</li>
+                        </ul>
+                    </div>
+                    <button class="btn-leer-mas"><a href="miercolesSanto.html" data-editable="ev1-btn">Leer más</a></button>
+                </div>
+            </div>
+            <div class="evento-detalle-card">
+                <img src="https://via.placeholder.com/600/144d39/fff?text=Simposio" alt="E3" data-editable-img="ev2-img">
+                <div class="evento-info">
+                    <h3 data-editable="ev2-tit">Sesión Especial 20 De Julio</h3>
+                    <p data-editable="ev2-desc">Se celebra la reinauguración y año del Recinto para el cual llevamos ya 34 años.</p>
+                    <button class="btn-leer-mas"><a href="20julio.html" data-editable="ev2-btn">Leer más</a></button>
+                </div>
+            </div>
+            <div class="evento-detalle-card">
+                <img src="1 de noviembre/1.png" alt="E4" data-editable-img="ev3-img">
+                <div class="evento-info">
+                    <h3 data-editable="ev3-tit">1 de Noviembre Dia De Todos Los Santos</h3>
+                    <p data-editable="ev3-desc">Se enciende una vela para darle luz a los seres querídos y se hace oración</p>
+                </div>
+            </div>
+            <div class="evento-detalle-card">
+                <img src="30 diciembre/1.png" alt="E5" data-editable-img="ev4-img">
+                <div class="evento-info">
+                    <h3 data-editable="ev4-tit">30 De Diciembre</h3>
+                    <p data-editable="ev4-desc">Ultima sección especial y esto es para cerrar sección una especie de balance general de cómo
+                        nos fue en el año y las predicciones del año siguiente, estas 4 secciones especiales del año
+                        tenemos:</p>
+                    <button class="btn-leer-mas"><a href="30diciembre.html" data-editable="ev4-btn">Leer más</a></button>
+                </div>
+            </div>
+            <div class="evento-detalle-card">
+                <img src="./eventos de riof/1.png" alt="E5" data-editable-img="ev5-img">
+                <div class="evento-info">
+                    <h3 data-editable="ev5-tit">Limpieza en Rio</h3>
+                    <p data-editable="ev5-desc">Limpieza espiritual en rio</p>
+                    <button class="btn-leer-mas"><a href="rio.html" data-editable="ev5-btn">Leer más</a></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS DE TEMPORADA -->
+    <section id="servicios-temporada" class="temporada-section reveal">
+        <h2 data-editable="servicios-titulo">Servicios Especiales y Temporadas</h2>
+        <div class="temporada-grid stagger-children">
+            <div class="temporada-card">
+                <h3 data-editable="temp1-tit">Limpieza de Cuerpos</h3>
+                <p data-editable="temp1-desc">Se hacen desde el 15 de Junio hasta el 15 de Julio.</p>
+            </div>
+            <div class="temporada-card">
+                <h3 data-editable="temp2-tit">Limpiezas de Casas</h3>
+                <p data-editable="temp2-desc">Se hacen desde el 15 de Noviembre hasta el 15 de Diciembre.</p>
+            </div>
+            <div class="temporada-card">
+                <h3 data-editable="temp3-tit">Conjuro de Jabones</h3>
+                <p data-editable="temp3-desc">Este se hace el primer lunes de cada Diciembre y se reparte la natilla con los buñuelos para repartir a cada paciente para darle inicio a la navidad.</p>
+            </div>
+            <div class="temporada-card">
+                <h3 data-editable="temp4-tit">Lectura de Tarot</h3>
+                <p data-editable="temp4-desc">Se hace la lectura de tarot ya sea los últimos doce días del año o los primeros doce días del año.</p>
+            </div>
+            <div class="temporada-card">
+                <h3 data-editable="temp5-tit">31 de Diciembre</h3>
+                <p data-editable="temp5-desc">Este ultimo día del año a las personas que lo soliciten se les preparara ramo de suerte en su casa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE IMÁGENES -->
+    <section id="galeria-carrusel" class="galeria-section reveal">
+        <h2>Galería de Imágenes</h2>
+        <div class="carrusel-contenedor">
+            <button class="carrusel-btn prev" id="carrusel-prev">&#10094;</button>
+            <div class="carrusel-track" id="carrusel-track">
+                <img src="./imagenes/imagen recinto 3.jpg" class="carrusel-slide" alt="Galeria 1"
+                    data-editable-img="galeria-img1">
+                <img src="./imagenes/imagen recinto5.jpeg" class="carrusel-slide" alt="Galeria 2"
+                    data-editable-img="galeria-img2">
+                <img src="./imagenes/imagen recinto4.jpg" class="carrusel-slide" alt="Galeria 3"
+                    data-editable-img="galeria-img3">
+                <img src="./imagenes/evento1.png" class="carrusel-slide" alt="Galeria 4"
+                    data-editable-img="galeria-img4">
+                <img src="./imagenes/altar.png" class="carrusel-slide" alt="Galeria 5" data-editable-img="galeria-img5">
+            </div>
+            <button class="carrusel-btn next" id="carrusel-next">&#10095;</button>
+        </div>
+        <div class="carrusel-dots"></div>
+    </section>
+
+    <!-- HISTORIA DEL RECINTO -->
+    <section id="historia-recinto" class="historia-section reveal">
+        <h2 data-editable="historia-titulo">Historia del Recinto</h2>
+        <div class="historia-grid stagger-children">
+            <div class="historia-card">
+                <img src="ideasf/1.jpg" alt="Historia 1" data-editable-img="historia-img1">
+                <h3 data-editable="historia-t1">Los Inicios</h3>
+                <p data-editable="historia-d1">Descripción sobre los inicios del recinto, los primeros años de formación
+                    y la consolidación de este espacio como guía espiritual.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/2.jpg" alt="Historia 2" data-editable-img="historia-img2">
+                <h3 data-editable="historia-t2">Desarrollo y Crecimiento</h3>
+                <p data-editable="historia-d2">Detalle de cómo el recinto fue creciendo con el paso de los años,
+                    recibiendo a más personas en busca de luz y consejo.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/3.jpg" alt="Historia 3" data-editable-img="historia-img3">
+                <h3 data-editable="historia-t3">El Legado</h3>
+                <p data-editable="historia-d3">El impacto que ha tenido el recinto a lo largo de más de 34 años de
+                    trayectoria y su importancia en la comunidad espiritual.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/antigua.jpg" alt="Historia 3" data-editable-img="historia-img3">
+                <h3 data-editable="historia-t3">El Legado</h3>
+                <p data-editable="historia-d3">El impacto que ha tenido el recinto a lo largo de más de 34 años de
+                    trayectoria y su importancia en la comunidad espiritual.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/materias.jpg" alt="Historia 3" data-editable-img="historia-img3">
+                <h3 data-editable="historia-t3">El Legado</h3>
+                <p data-editable="historia-d3">El impacto que ha tenido el recinto a lo largo de más de 34 años de
+                    trayectoria y su importancia en la comunidad espiritual.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/comida.jpg" alt="Historia 3" data-editable-img="historia-img3">
+                <h3 data-editable="historia-t3">El Legado</h3>
+                <p data-editable="historia-d3">El impacto que ha tenido el recinto a lo largo de más de 34 años de
+                    trayectoria y su importancia en la comunidad espiritual.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/periodico.jpg" alt="Historia 3" data-editable-img="historia-img3">
+                <h3 data-editable="historia-t3">El Legado</h3>
+                <p data-editable="historia-d3">El impacto que ha tenido el recinto a lo largo de más de 34 años de
+                    trayectoria y su importancia en la comunidad espiritual.</p>
+            </div>
+            <div class="historia-card">
+                <img src="ideasf/regalo.jpg" alt="Historia 3" data-editable-img="historia-img3">
+                <h3 data-editable="historia-t3">El Legado</h3>
+                <p data-editable="historia-d3">El impacto que ha tenido el recinto a lo largo de más de 34 años de
+                    trayectoria y su importancia en la comunidad espiritual.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" class="contacto-section reveal">
+        <h2 data-editable="contacto-titulo">Contáctanos</h2>
+        <p class="contacto-intro" data-editable="contacto-intro">Estamos aquí para acompañarte en tu camino espiritual.
+            Comunícate con nosotros
+            por
+            cualquiera de estos medios.</p>
+
+        <div class="contacto-grid stagger-children">
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/573117316516" target="_blank" class="contacto-card whatsapp-card">
+                <div class="contacto-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                </div>
+                <h3 data-editable="cont1-tit">WhatsApp</h3>
+                <p data-editable="cont1-desc">Escríbenos directamente y te responderemos a la brevedad posible.</p>
+                <span class="contacto-btn" data-editable="cont1-btn">Abrir chat ↗</span>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:hermanoantonio20@gmail.com" target="_blank" class="contacto-card email-card">
+                <div class="contacto-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                </div>
+                <h3 data-editable="cont2-tit">Correo Electrónico</h3>
+                <p data-editable="cont2-desc">Envíanos un mensaje y te contactaremos a la mayor brevedad.</p>
+                <span class="contacto-btn" data-editable="cont2-btn">Enviar correo ↗</span>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@FabioCeballos/featured" target="_blank"
+                class="contacto-card youtube-card">
+                <div class="contacto-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                    </svg>
+                </div>
+                <h3 data-editable="cont3-tit">YouTube</h3>
+                <p data-editable="cont3-desc">Síguenos en nuestro canal y descubre nuestras ceremonias y enseñanzas.</p>
+                <span class="contacto-btn" data-editable="cont3-btn">Ver canal ↗</span>
+                
+            </a>
+
+        </div>
+
+        <!-- MAPA -->
+        <div class="mapa-wrapper">
+            <h3 class="mapa-titulo" data-editable="mapa-titulo">¿Cómo llegar?</h3>
+            <p
+                style="text-align: center; font-size: 1.15rem; color: var(--text-light); margin-bottom: 25px; line-height: 1.8;" data-editable="mapa-desc">
+                Visítanos en la <strong>Carrera 27 #15-31 B/ Mercedes Centro</strong><br>
+                <a href="https://maps.google.com/maps?q=4.542676,-75.678385" target="_blank"
+                    style="color: var(--text-gold); text-decoration: underline; font-weight: bold; display: inline-block; margin-top: 10px;">Dando
+                    clic aquí para ver cómo llegar</a>
+            </p>
+            <div class="mapa-container">
+                <iframe src="https://maps.google.com/maps?q=4.542676,-75.678385&z=16&output=embed" width="100%"
+                    height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p style="text-align:center; padding: 60px; border-top: 2px solid var(--text-gold);" data-editable="footer-texto">
+            © 2026 CORTE ESPIRITUAL EL RECINTO.
+        </p>
+        <div style="text-align:center; padding-bottom: 30px;">
+            <button id="admin-login-trigger" class="admin-login-trigger">
+                🔒 Admin
+            </button>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <a href="#" class="back-to-top" aria-label="Volver arriba">↑</a>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/573117316516" class="btn-wsp-flotante" target="_blank" aria-label="Chat en WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-database-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyByG0ula850XGWF7VBZD9O0ivwRq3HhRhI",
+        authDomain: "recinto-ff652.firebaseapp.com",
+        projectId: "recinto-ff652",
+        storageBucket: "recinto-ff652.firebasestorage.app",
+        messagingSenderId: "225825596186",
+        appId: "1:225825596186:web:52bba31c213c4d70c002a3",
+        measurementId: "G-RCQ1Q9X755",
+        databaseURL: "https://recinto-ff652-default-rtdb.firebaseio.com"
+      };
+      firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

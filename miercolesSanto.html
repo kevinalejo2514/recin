@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miércoles Santo | Corte Espiritual El Reciento</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="miercoles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Corte Espiritual El Reciento</div>
+
+        <!-- Checkbox oculto que controla el menú -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+        <!-- Botón hamburguesa -->
+        <label for="nav-toggle" class="nav-hamburger" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="nav-menu">
+            <a href="index.html">INICIO</a>
+            <a href="miercolesSanto.html">Miercoles Santo</a>
+            <a href="20julio.html">20 de Julio</a>
+            <a href="30diciembre.html">30 de Diciembre</a>
+            <a href="1noviembre.html">1 de Noviembre</a>
+            <a href="rio.html">LIMPIEZA EN RIO</a>
+        </nav>
+    </header>
+    <section class="miercoles-santo">
+
+        <h2>Eventos Miércoles Santo</h2>
+
+        <div class="eventos-container">
+
+            <div class="evento">
+                <img src="fotosMIERCOLES/9.png">
+                <h3>Sección Especial</h3>
+                <p>Monumentos pascua judía</p>
+                <button onclick="abrirGaleria(0)">Ver álbum</button>
+            </div>
+
+            <!-- Apartado de Video (Carrusel) -->
+            <div class="evento" style="max-width: 900px;">
+                <div class="video-carrusel-container" style="position: relative; width: 100%; height: clamp(300px, 50vw, 550px); margin-bottom: 20px; overflow: hidden; border-radius: 15px; border: 1px solid var(--text-gold);">
+                    
+                    <button id="btn-prev-video" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); z-index: 10; background: rgba(0,0,0,0.7); color: var(--text-gold); border: 1px solid var(--text-gold); font-size: 24px; padding: 5px 12px; cursor: pointer; border-radius: 50%; transition: 0.3s;">❮</button>
+
+                    <div id="video-track" style="display: flex; transition: transform 0.4s ease-in-out; height: 100%;">
+                        <video class="video-slide" src="./fotosMIERCOLES/WhatsApp Video 2026-04-28 at 11.15.43 AM.mp4" controls style="min-width: 100%; height: 100%; object-fit: cover; background: #000;"></video>
+                    </div>
+
+                    <button id="btn-next-video" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); z-index: 10; background: rgba(0,0,0,0.7); color: var(--text-gold); border: 1px solid var(--text-gold); font-size: 24px; padding: 5px 12px; cursor: pointer; border-radius: 50%; transition: 0.3s;">❯</button>
+                </div>
+                <h3>Videos de la Sesión</h3>
+                <p>Momentos en video (Usa las flechas)</p>
+            </div>        </div>
+
+    </section>
+
+
+    <!-- GALERIA -->
+
+    <div id="modalGaleria" class="modal">
+
+        <span class="cerrar" onclick="cerrarGaleria()">×</span>
+
+        <button class="anterior" onclick="cambiarImagen(-1)">❮</button>
+
+        <img id="imagenGaleria">
+
+        <button class="siguiente" onclick="cambiarImagen(1)">❯</button>
+
+    </div>
+
+
+    <script>
+
+        const galerias = [
+
+            [
+                "fotos miercoles santo/1.png",
+                "fotos miercoles santo/2.png",
+                "fotos miercoles santo/3.png",
+                "fotos miercoles santo/4.png",
+                "fotos miercoles santo/5.png",
+                "fotosMIERCOLES/3.png",
+                "fotosMIERCOLES/5.png",
+                "fotosMIERCOLES/6.png",
+                "fotosMIERCOLES/8.png",
+                "fotosMIERCOLES/9.png",
+                "fotosMIERCOLES/10.png",
+            ],
+
+        ];
+
+        let eventoActual = 0;
+        let imagenActual = 0;
+
+        function abrirGaleria(evento) {
+
+            eventoActual = evento;
+            imagenActual = 0;
+
+            document.getElementById("modalGaleria").style.display = "flex";
+
+            mostrarImagen();
+
+        }
+
+        function cerrarGaleria() {
+
+            document.getElementById("modalGaleria").style.display = "none";
+
+        }
+
+        function mostrarImagen() {
+
+            document.getElementById("imagenGaleria").src =
+                galerias[eventoActual][imagenActual];
+
+        }
+
+        function cambiarImagen(direccion) {
+
+            imagenActual += direccion;
+
+            if (imagenActual < 0)
+                imagenActual = galerias[eventoActual].length - 1;
+
+            if (imagenActual >= galerias[eventoActual].length)
+                imagenActual = 0;
+
+            mostrarImagen();
+
+        }
+
+        // --- LÓGICA DEL CARRUSEL DE VIDEOS ---
+        let videoActual = 0;
+        const videoTrack = document.getElementById('video-track');
+        const videoSlides = document.querySelectorAll('.video-slide');
+        
+        function actualizarCarruselVideos() {
+            if (!videoTrack) return;
+            videoTrack.style.transform = `translateX(-${videoActual * 100}%)`;
+            // Pausar todos los videos al cambiar de slide para que no suenen de fondo
+            videoSlides.forEach(vid => vid.pause());
+        }
+
+        document.getElementById('btn-next-video')?.addEventListener('click', () => {
+            if (videoSlides.length === 0) return;
+            videoActual = (videoActual + 1) % videoSlides.length;
+            actualizarCarruselVideos();
+        });
+
+        document.getElementById('btn-prev-video')?.addEventListener('click', () => {
+            if (videoSlides.length === 0) return;
+            videoActual = (videoActual - 1 + videoSlides.length) % videoSlides.length;
+            actualizarCarruselVideos();
+        });
+
+    </script>
+
+</body>
+
+</html>
